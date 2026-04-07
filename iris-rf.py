@@ -10,7 +10,11 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-mlflow.set_tracking_uri("")
+import dagshub
+dagshub.init(repo_owner='OmkarAK', repo_name='Exp_Tracking_MLFlow_DAGsHub_Demo', mlflow=True)
+
+
+mlflow.set_tracking_uri("https://dagshub.com/OmkarAK/Exp_Tracking_MLFlow_DAGsHub_Demo.mlflow")
 
 # Load the Iris dataset
 iris = load_iris()
@@ -25,6 +29,7 @@ max_depth = 8
 n_estimators = 5
 
 mlflow.set_experiment("iris-rf")
+
 
 # Apply mlflow to train
 with mlflow.start_run():
